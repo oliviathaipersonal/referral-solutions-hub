@@ -4,9 +4,20 @@ Member hub for BNI Referral Solutions (Pasadena): meeting details, chapter calen
 
 ## Files
 
-- `index.html`: the whole site (Tailwind + Lucide from CDN, no build step)
+- `index.html`: the lock screen plus the whole hub, encrypted with the chapter password (Tailwind + Lucide from CDN, no build step)
+- `manifest.webmanifest`, `sw.js`, `icons/`: what makes the hub installable as an app and able to open offline
 - `images/chapter-group-photo.jpg`: hero photo. **Add this file**; the Canva image reference couldn't be carried over.
 - `.nojekyll`: tells GitHub Pages to serve files as-is
+
+## Installing the app
+
+Open the hub link, then:
+
+- **iPhone / iPad:** in Safari, tap Share, then Add to Home Screen.
+- **Android, or Chrome / Edge on a computer:** tap *Install the app* on the lock screen.
+
+Enter the password once inside the app and leave "Keep me signed in" checked. The password is then saved on that device until you use "Sign out of this device" at the bottom of the hub, or until the chapter password changes.
+The app picks up hub updates by itself the next time it is opened.
 
 ## Publishing
 
@@ -15,4 +26,4 @@ The site will be live at `https://oliviathaipersonal.github.io/referral-solution
 
 ## Editing
 
-Edit `index.html` directly on GitHub (pencil icon) and commit. Pages redeploys in about a minute.
+The hub content is encrypted inside the `const D=` line of `index.html`, so it can't be edited by hand on GitHub. To change it, decrypt that line with the password, edit, re-encrypt, and replace only that line. Leave the rest of the file alone: it is the lock screen and app setup.
