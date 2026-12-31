@@ -38,15 +38,51 @@ const $=id=>document.getElementById(id),form=$("f"),KEY="rsh-pw";
 const inApp=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 function saved(){for(const s of ["localStorage","sessionStorage"])try{const k=window[s].getItem(KEY);if(k)return k;}catch(_){}return null;}
 function forget(){for(const s of ["localStorage","sessionStorage"])try{window[s].removeItem(KEY);}catch(_){}}
+// Keeps open copies current: looks for a newer hub when someone returns to it and every
+// 5 minutes. Every content update gets a new "s" value in D, which is how a new version is spotted.
+function live(version){
+  const Y="rsh-y",AT="rsh-reloaded",store=sessionStorage;let next=0,busy=false,waiting=false,touched=0;
+  const typing=()=>[...document.querySelectorAll("input")].some(i=>i.type!=="checkbox"&&i.value);
+  function reload(){
+    if(typing()||Date.now()-(+store.getItem(AT)||0)<120000)return;
+    store.setItem(AT,Date.now());store.setItem(Y,scrollY);location.reload();
+  }
+  async function check(returned){
+    if(waiting){if(returned||Date.now()-touched>60000)reload();return;}
+    if(busy||Date.now()<next)return;
+    busy=true;
+    try{
+      const res=await fetch("./",{cache:"no-cache"});
+      if(res.ok){
+        const copy=res.clone(),found=(await res.text()).match(/const D=\{"?s"?:"([^"]+)"/);
+        next=Date.now()+20000;
+        if(found&&found[1]!==version){
+          try{await(await caches.open("rs-hub-v1")).put("./",copy);}catch(_){}
+          waiting=true;
+          if(returned||document.hidden||Date.now()-touched>60000)reload();
+        }
+      }
+    }catch(_){}
+    busy=false;
+  }
+  for(const e of ["pointerdown","keydown","scroll","touchmove"])addEventListener(e,()=>{touched=Date.now();},{passive:true});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)check(true);});
+  addEventListener("pageshow",e=>{if(e.persisted)check(true);});
+  addEventListener("online",()=>check(false));
+  setInterval(()=>{if(!document.hidden)check(false);},300000);
+  const y=store.getItem(Y);
+  if(y!==null&&version&&document.querySelector("#f")===null){store.removeItem(Y);const go=()=>scrollTo({top:+y,behavior:"instant"});addEventListener("load",()=>{go();setTimeout(go,300);});}
+}
 function show(html){
   // Carry the app tags over to the unlocked page and add a way to sign out.
   const tags=document.head.innerHTML.match(/<!--app-->[^]*?<!--\/app-->/)[0];
   const out='<p style="margin:0;padding:20px;text-align:center;font:14px system-ui,sans-serif"><a href="./?signout" style="color:#9d1d26;text-decoration:underline">Sign out of this device</a></p>';
-  html=html.replace(/<head[^>]*>/i,m=>m+tags);
+  html=html.replace(/<head[^>]*>/i,m=>m+tags+"<script>("+live+")("+JSON.stringify(D.s)+")<\/script>");
   const end=html.toLowerCase().lastIndexOf("</body>");
   html=end<0?html+out:html.slice(0,end)+out+html.slice(end);
   document.open();document.write(html);document.close();
 }
+live(D.s);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 if(new URLSearchParams(location.search).has("signout")){forget();history.replaceState(null,"","./");}
 $("keep").checked=inApp;
