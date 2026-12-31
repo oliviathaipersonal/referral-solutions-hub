@@ -29,3 +29,5 @@ Merging to `main` publishes to both addresses within about a minute:
 ## Editing
 
 The hub content is encrypted inside the `const D=` line of `index.html`, so it can't be edited by hand on GitHub. To change it, decrypt that line with the password, edit, re-encrypt, and replace only that line. Leave the rest of the file alone: it is the lock screen and app setup.
+
+Inside the hub, each screen is a `.pane` grouped under one of five tabs (Home, Calendar, Members, Training, Links). The address picks the screen, for example `#/roster` or `#/open-seats`, so any screen can be linked to directly.
