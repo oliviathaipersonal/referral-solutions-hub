@@ -21,8 +21,10 @@ The app picks up hub updates by itself: when it is opened, when someone comes ba
 
 ## Publishing
 
-Settings → Pages → Source: *Deploy from a branch* → Branch: `main` / `(root)` → Save.
-The site will be live at `https://oliviathaipersonal.github.io/referral-solutions-hub/`.
+Merging to `main` publishes to both addresses within about a minute:
+
+- **https://referral-solutions-hub.vercel.app** (main address, Vercel project `referral-solutions-hub`)
+- https://oliviathaipersonal.github.io/referral-solutions-hub/ (original address, GitHub Pages)
 
 ## Editing
 
