@@ -17,7 +17,7 @@ Open the hub link, then:
 - **Android, or Chrome / Edge on a computer:** tap *Install the app* on the lock screen.
 
 Enter the password once inside the app and leave "Keep me signed in" checked. The password is then saved on that device until you use "Sign out of this device" at the bottom of the hub, or until the chapter password changes.
-The app picks up hub updates by itself the next time it is opened.
+The app picks up hub updates by itself: when it is opened, when someone comes back to it, and every 5 minutes while it is on screen. It spots a new version by the `s` value in the `const D=` line, so always encrypt with a new random salt.
 
 ## Publishing
 
