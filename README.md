@@ -24,7 +24,7 @@ The app picks up hub updates by itself: when it is opened, when someone comes ba
 Merging to `main` publishes to both addresses within about a minute:
 
 - **https://referral-solutions-hub.vercel.app** (main address, Vercel project `referral-solutions-hub`)
-- https://oliviathaipersonal.github.io/referral-solutions-hub/ (original address, GitHub Pages)
+- https://oliviathaipersonal.github.io/referral-solutions-hub/ (original address, GitHub Pages; forwards to the main address, so keep Pages turned on)
 
 ## Editing
 
